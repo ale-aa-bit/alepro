@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volcanes a Pie · Senderismo en la región de los volcanes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#">Volcanes a Pie</a>
+  <nav><a href="#rutas">Rutas</a><a href="#reserva">Reservar</a><a href="#galeria">Galería</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-txt">
+    <h1>Camina entre el Popocatépetl y la Mujer Dormida</h1>
+    <p>Rutas guiadas desde Amecameca, Estado de México. Grupos pequeños, guías con experiencia y salidas todos los fines de semana.</p>
+    <a class="btn" href="#reserva">Reservar mi lugar</a>
+  </div>
+  <svg class="hero-art" viewBox="0 0 600 260" aria-hidden="true">
+    <polygon points="0,260 120,150 190,190 260,70 330,170 380,120 470,40 520,110 600,260" fill="#2b3a42"/>
+    <polygon points="470,40 440,80 470,70 495,85" fill="#f4f8f8"/>
+    <polygon points="260,70 240,100 262,92 280,105" fill="#f4f8f8"/>
+    <polygon points="0,260 150,200 300,235 450,190 600,260" fill="#1d4a3f"/>
+  </svg>
+</section>
+
+<main>
+  <section id="rutas" class="sec">
+    <h2>Nuestras rutas</h2>
+    <div id="tours" class="grid"></div>
+  </section>
+
+  <section id="reserva" class="sec alt">
+    <h2>Reserva tu lugar</h2>
+    <form id="formRegistro" class="form">
+      <label>Nombre completo<input name="nombre" required></label>
+      <label>Correo<input type="email" name="email" required></label>
+      <label>Teléfono<input name="telefono" type="tel"></label>
+      <label>Ruta<select name="tour" id="selTour" required></select></label>
+      <label>Fecha<input type="date" name="fecha" id="fecha" required></label>
+      <label>Personas<input type="number" name="personas" min="1" max="15" value="1"></label>
+      <label class="full">Comentarios<textarea name="notas" rows="3"></textarea></label>
+      <button class="btn full">Enviar registro</button>
+      <p id="msgRegistro" class="msg full"></p>
+    </form>
+  </section>
+
+  <section id="galeria" class="sec">
+    <h2>Galería de la comunidad</h2>
+    <form id="formFoto" class="form inline">
+      <label>Tu nombre<input name="autor"></label>
+      <label>Descripción<input name="descripcion"></label>
+      <label>Foto (JPG, PNG, WEBP · máx. 4 MB)<input type="file" name="foto" accept="image/*" required></label>
+      <button class="btn">Subir foto</button>
+      <p id="msgFoto" class="msg full"></p>
+    </form>
+    <div id="fotos" class="grid fotos"></div>
+  </section>
+</main>
+
+<footer>Volcanes a Pie · Amecameca, Edomex · contacto@volcanesapie.mx</footer>
+
+<button id="chatBtn" class="chat-btn" aria-label="Abrir chat">💬</button>
+<div id="chat" class="chat" hidden>
+  <div class="chat-head">Asistente <button id="chatCerrar" aria-label="Cerrar">×</button></div>
+  <div id="chatLog" class="chat-log"></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Escribe tu pregunta…" autocomplete="off"><button>Enviar</button></form>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
